@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --myspace-primary: #29483b;
+  --myspace-accent: #87a38f;
+  --myspace-canvas: #f5f5f0;
+  --myspace-surface: #e5eae4;
+  --myspace-card: #ffffff;
+  --myspace-text: #222824;
+  --myspace-secondary: #57665b;
+  --myspace-focus: #29483b;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --myspace-primary: #b4d0bb;
+  --myspace-accent: #c3ddc9;
+  --myspace-canvas: #151c18;
+  --myspace-surface: #26312a;
+  --myspace-card: #202a24;
+  --myspace-text: #cdd5cf;
+  --myspace-secondary: #a9b9ae;
+  --myspace-focus: #b4d0bb;
+}
+
+@theme inline {
+  --color-primary: var(--myspace-primary);
+  --color-accent: var(--myspace-accent);
+  --color-canvas: var(--myspace-canvas);
+  --color-surface: var(--myspace-surface);
+  --color-card: var(--myspace-card);
+  --color-content: var(--myspace-text);
+  --color-secondary: var(--myspace-secondary);
+}
+
+body {
+  background-color: var(--myspace-canvas);
+  color: var(--myspace-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--myspace-focus);
+  outline-offset: 3px;
+}

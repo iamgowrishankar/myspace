@@ -39,7 +39,7 @@ const groups = computed(() => {
     </div>
     <div class="panel stack">
       <SearchFilters v-model="filters" notes-only />
-      <div class="row spread">
+      <div class="field-with-action">
         <label
           >Sort by
           <select v-model="sort">
@@ -47,7 +47,9 @@ const groups = computed(() => {
             <option value="created">Creation date</option>
             <option value="title">Title</option>
           </select></label
-        ><button v-if="hasFilters" @click="clear">Clear filters</button>
+        ><button v-if="hasFilters" type="button" @click="clear">
+          Clear filters
+        </button>
       </div>
     </div>
     <p v-if="!results.length" class="panel muted">

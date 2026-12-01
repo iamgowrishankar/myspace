@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
             {{ tag.name }} ×
           </button>
         </div>
-        <div class="tag-create">
+        <div class="field-with-action">
           <label
             >Find or create a tag
             <input

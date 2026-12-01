@@ -433,7 +433,7 @@ button[aria-pressed='true'] {
   text-decoration: underline;
 }
 
-.tag-create {
+.field-with-action {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;

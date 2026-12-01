@@ -1,12 +1,25 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import App from '../../src/App.vue'
+import CategoryChip from '../../src/components/CategoryChip.vue'
 
-it('renders the application identity in a main landmark', () => {
-  const app = mount(App)
+it('labels a category in text in addition to its visual indicator', () => {
+  const app = mount(CategoryChip, {
+    props: {
+      category: {
+        id: 'test',
+        name: 'Food',
+        icon: 'Utensils',
+        color: '#f9ebd4',
+        sortOrder: 0,
+        isDefault: true,
+        createdAt: '',
+        updatedAt: '',
+      },
+    },
+  })
   try {
-    expect(app.get('main h1').text()).toBe('MySpace')
-    expect(app.get('main p').text()).toBe('Your life. Your space.')
+    expect(app.text()).toBe('Food')
+    expect(app.get('.dot').attributes('aria-hidden')).toBe('true')
   } finally {
     app.unmount()
   }

@@ -2,7 +2,13 @@
 
 Your life. Your space.
 
-MySpace 1.0.0 is a personal journal and notes workspace designed as a mobile-first, local-first PWA. The project is at M1. The foundation renders the product identity. Journal and note management, images, search, backup, and installation are planned milestones.
+MySpace is a personal journal and notes workspace designed as a mobile-first, local-first PWA. The current build supports a daily journal, independent notes, rich-text editing, drafts, notes pinning, a calendar, categories, tags, search, and light, dark, and system appearance.
+
+## Journal, notes, and calendar
+
+Use **Today** to add a timed journal entry or browse the journal by activity date. Use **Notes** to write a standalone note or open the separate notes list, where you can sort and filter by category and tags. **Search** is in the primary navigation and searches both collections.
+
+Selecting a date in **Calendar** shows the matching content directly below the calendar. Journal entries match their activity date. Notes match the local date they were created.
 
 ## Local development
 
@@ -13,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-## Build and test
+## Production preview and tests
 
 ```sh
 npm run build
@@ -22,12 +28,12 @@ npx playwright install chromium
 npm run verify
 ```
 
-Run `npm run build` before running `npm run test:e2e` independently. See the [testing guide](docs/TESTING.md) for individual commands and release verification.
+Run `npm run build` before running `npm run test:e2e` independently. The browser tests use different Chrome contexts from your normal profile. See the [testing guide](docs/TESTING.md) for individual commands and release verification.
 
-M1 uses Vue 3, strict TypeScript, Vite, Tailwind CSS, ESLint, Prettier, Vitest, Vue Test Utils, and Playwright. The [roadmap](docs/ROADMAP.md) records when the remaining stack and features enter the project.
+The stack includes Vue 3, strict TypeScript, Vite, Tailwind CSS, Vue Router, Dexie, Zod, Tiptap, date-fns, Lucide, Vitest, Vue Test Utils, and Playwright. Inter is distributed under the [SIL Open Font License](public/licenses/inter-OFL.txt).
 
-## Installation, backup, and privacy
+## Privacy, storage, and remaining features
 
-Android installation and offline use arrive with the PWA milestone. Backup and restore arrive in M8. The app will keep personal content in IndexedDB in the active browser profile and origin. Clearing browser data or changing the origin can affect access. Manual backup files will contain unencrypted personal content.
+MySpace stores content in IndexedDB on the device, scoped to the browser profile and origin. The app has no backend, accounts, or sync. Clearing browser data or switching origins can make saved data inaccessible.
 
-See [deployment](docs/DEPLOYMENT.md) for the planned hosting configuration.
+Images, trash recovery, backups, Android installation, and offline re-launch are upcoming milestones. The current build moves entries out of active views when you trash them. Use test content until backup and restore are available. The [roadmap](docs/ROADMAP.md) and [deployment guide](docs/DEPLOYMENT.md) cover the remaining milestones and GitHub Pages.

@@ -11,6 +11,7 @@ export default [
     files: ['**/*.vue'],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
     rules: {
+      'no-undef': 'off',
       'vue/multi-word-component-names': ['error', { ignores: ['App'] }],
     },
   },

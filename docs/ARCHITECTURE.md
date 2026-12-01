@@ -1,11 +1,14 @@
 # Architecture
 
-M1 initializes a Vue application from `src/main.ts`, renders the product identity in `src/App.vue`, and maps CSS design tokens to Tailwind utilities. Runtime code currently consists of the Vue entry point and identity screen.
+The application starts in `src/main.ts`, mounts the responsive shell, and uses Vue Router with hash history. Route components load on demand, including the Tiptap editor.
 
-## Planned boundaries
+## Current boundaries
 
-- Presentation uses Vue pages, components, and the editor. Vue Router uses hash history. Pinia holds shared UI state where warranted.
-- Composables connect UI to application services. Services validate and coordinate business operations through repository contracts.
-- Dexie repositories manage IndexedDB queries, migrations, initialization, and multi-store transactions. Reactive queries expose stored data without mirroring the database in Pinia.
-- Infrastructure owns local image processing, backup archives, storage APIs, and service worker updates. The app shell and editor resources are precached for offline use.
-- Repository contracts provide a boundary for a future Laravel REST API. Offline synchronization would also require change tracking and conflict resolution.
+- Presentation uses Vue feature pages and shared components. Tiptap edits structured JSON. The preview renders a bounded subset with Vue elements and validates links before making them clickable. Components do not access IndexedDB.
+- The domain module defines the supported document structure, derives plain text, validates data, and implements date and search rules. Search normalizes query values and combines the type, category, tag, date range, and pinned filters.
+- The workspace service exposes a reactive snapshot and a storage-independent repository contract. The Dexie implementation handles live queries and transaction boundaries. The snapshot includes entry metadata and editor JSON, categories, tags, and drafts. It excludes attachment Blobs.
+- Theme is stored in IndexedDB and mirrored to a small localStorage preference for the initial paint. The system theme follows the browser media query. The Inter font, its SIL Open Font License, and Lucide icons are bundled locally.
+
+## Further milestones
+
+Infrastructure for local image processing, backup and restore, persistent storage, and service worker updates enters M7–M9. Repository contracts provide a boundary for a future Laravel REST API. Offline synchronization would also require change tracking and conflict resolution.

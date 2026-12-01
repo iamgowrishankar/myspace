@@ -25,6 +25,16 @@ Verified on 1 December 2026 using Node.js 24.23.0, npm 11.21.3, and locally inst
 
 The V1 release checklist stays pending until each criterion is verified against the implemented application.
 
+## M2–M6 verification
+
+Verified on 1 December 2026 using Node.js 24.23.0, npm 11.21.3, and Google Chrome 158. A clean locked install, production dependency audit, and `npm run verify` passed. Verification included 4 unit tests, 7 integration tests, and 5 browser tests. npm continues to report the five moderate development findings recorded in the M1 baseline.
+
+The production Chrome suite exercises a leap-day journal, chronological activity ordering, category and date filtering, Unicode search, calendar activity, and removal from active search. It also covers formatted draft recovery after an editor reload, editor navigation, note pinning and duplication, label management and merging, theme persistence, a mobile viewport, and stale-editor conflict handling across two tabs.
+
+IndexedDB integration tests cover one-time category seeding, close and reopen, draft revision conflicts, save rollback on validation failure, transactional label changes, tag deduplication, and partial activity fields in drafts. Unit checks cover strict dates, Unicode normalization, structured content validation, and link safety.
+
+For manual Chrome review, serve the production build with `npm run preview`. Use disposable entries to try the Today, Calendar, Notes, Search, and Settings flows. Leave an editor after its draft status is saved, then resume it under Settings → Drafts. Trash recovery is added in M8.
+
 ## Pending manual verification
 
 After M9, open the production build over HTTPS in Android Chrome and install it from the browser menu. Launch it in airplane mode and verify that an entry can be created, saved, and reopened. Check portrait and landscape orientations and open the keyboard inside the editor to verify that essential controls remain reachable.
@@ -38,9 +48,9 @@ After deployment approval in M10, use the production URL and repeat offline laun
 - [ ] Create, edit and delete journal entries.
 - [ ] Create, edit and pin general notes.
 - [ ] Navigate dates and calendar correctly.
-- [ ] Create and manage categories and tags.
-- [ ] Search across titles and content.
-- [ ] Recover unfinished drafts.
+- [x] Create and manage categories and tags.
+- [x] Search across titles and content.
+- [x] Recover unfinished drafts.
 
 ### B. Data integrity
 
@@ -55,40 +65,40 @@ After deployment approval in M10, use the production URL and repeat offline laun
 
 - [ ] Install successfully on Android.
 - [ ] Launch and operate without internet.
-- [ ] Support light, dark and system themes.
+- [x] Support light, dark and system themes.
 - [ ] Handle mobile keyboard and responsive layouts.
 - [ ] Update application without losing drafts.
 - [ ] Handle storage quota errors gracefully.
 
 ### D. Engineering quality
 
-- [ ] Pass TypeScript strict type checking.
-- [ ] Pass ESLint and formatting checks.
-- [ ] Pass unit and integration tests.
+- [x] Pass TypeScript strict type checking.
+- [x] Pass ESLint and formatting checks.
+- [x] Pass unit and integration tests.
 - [ ] Pass critical Playwright end-to-end tests.
-- [ ] Complete production build.
+- [x] Complete production build.
 - [ ] Verify GitHub Pages deployment.
 
 ### E. Additional functional verification
 
-- [ ] Support multiple entries per day.
+- [x] Support multiple entries per day.
 - [ ] Support previous and future activity dates.
 - [ ] Preserve activity date independently of creation date.
-- [ ] Display entries in deterministic chronological order.
+- [x] Display entries in deterministic chronological order.
 - [ ] Support optional titles and categories.
-- [ ] Reject completely empty entries.
+- [x] Reject completely empty entries.
 - [ ] Preserve rich-text formatting.
-- [ ] Support Tamil and Unicode text.
+- [x] Support Tamil and Unicode text.
 - [ ] Support all approved formatting options.
 - [ ] Duplicate entries without sharing mutable attachment ownership.
-- [ ] Prevent case-insensitive duplicate tags.
-- [ ] Preserve entries when categories are deleted.
-- [ ] Preserve entries when tags are deleted.
+- [x] Prevent case-insensitive duplicate tags.
+- [x] Preserve entries when categories are deleted.
+- [x] Preserve entries when tags are deleted.
 - [ ] Exclude deleted entries from search and calendar.
 - [ ] Purge trash after the retention period when the app runs.
-- [ ] Recover new and existing-entry drafts.
+- [x] Recover new and existing-entry drafts.
 - [ ] Preserve saved attachments when discarding edits.
-- [ ] Handle multiple-tab editing conflicts.
+- [x] Handle multiple-tab editing conflicts.
 - [ ] Display backup reminders correctly.
 - [ ] Restore backups using both merge and replace modes.
 - [ ] Preserve images and drafts during backup and restore.
@@ -101,8 +111,8 @@ After deployment approval in M10, use the production URL and repeat offline laun
 - [ ] No images uploaded externally.
 - [ ] No analytics or tracking.
 - [ ] No external font dependencies.
-- [ ] Unsafe link protocols rejected.
-- [ ] Unsafe editor content rejected.
+- [x] Unsafe link protocols rejected.
+- [x] Unsafe editor content rejected.
 - [ ] Invalid image files rejected.
 - [ ] Oversized or malicious archives rejected.
 - [ ] No sensitive content written to logs.
@@ -117,7 +127,7 @@ After deployment approval in M10, use the production URL and repeat offline laun
 - [ ] Mobile portrait layout verified.
 - [ ] Mobile landscape layout verified.
 - [ ] Desktop layout verified.
-- [ ] Bottom navigation works correctly.
+- [x] Bottom navigation works correctly.
 - [ ] Virtual keyboard does not obstruct essential controls.
 - [ ] Touch targets meet the minimum design requirement.
 - [ ] Light-mode contrast verified.
@@ -133,7 +143,7 @@ After deployment approval in M10, use the production URL and repeat offline laun
 ### H. Deployment verification
 
 - [ ] Correct Vite base path configured.
-- [ ] Hash-based routing works after refresh.
+- [x] Hash-based routing works after refresh.
 - [ ] Manifest paths are correct.
 - [ ] Service worker scope is correct.
 - [ ] Application icons are available.

@@ -1,0 +1,1 @@
+import{J as e,ct as t,h as n,q as r}from"./index-j-t07knA.js";function i(){let i=t(n()),a,o=()=>{i.value=n()};return r(()=>{a=setInterval(o,1e3),window.addEventListener(`focus`,o),document.addEventListener(`visibilitychange`,o)}),e(()=>{clearInterval(a),window.removeEventListener(`focus`,o),document.removeEventListener(`visibilitychange`,o)}),i}export{i as t};
